@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    
+    Archivo de configuración principal de la aplicación Android
+    Declara:
+    - Permisos necesarios
+    - Componentes de la app (Activities, Services, etc.)
+    - Configuraciones generales
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- PERMISOS -->
+    
+    <!-- Permiso para acceder a Internet (necesario para las peticiones HTTP) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    
+    <!-- Permiso para acceder al estado de la red (opcional pero útil) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    
+    <!-- Permiso para leer archivos externos (necesario para seleccionar imágenes en Android < 13) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    
+    <!-- Permiso para leer imágenes (Android 13+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- APLICACIÓN -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:label="@string/app_name"
+        android:roundIcon="@android:drawable/ic_menu_manage"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Material3.Light"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+        
+        <!--
+            usesCleartextTraffic="true"
+            IMPORTANTE: Permite conexiones HTTP (no seguras)
+            Necesario porque usamos http://10.0.2.2:8080 (localhost del emulador)
+            En producción, SIEMPRE usa HTTPS
+        -->
+
+        <!-- ACTIVITY de LOGIN (pantalla inicial) -->
+        <activity
+            android:name=".presentation.login.LoginActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <!-- exported="true" = puede ser iniciada desde fuera de la app -->
+            <!-- screenOrientation="portrait" = solo modo vertical -->
+            
+            <!-- Intent Filter: declara que esta es la Activity principal -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ACTIVITY de REGISTRO -->
+        <activity
+            android:name=".presentation.register.RegisterActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <!-- exported="false" = solo puede ser iniciada desde esta app -->
+
+        <!-- ACTIVITY de PERFIL -->
+        <activity
+            android:name=".presentation.profile.ProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- ACTIVITY de EDITAR PERFIL -->
+        <activity
+            android:name=".presentation.edit.EditProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+    </application>
+
+</manifest>

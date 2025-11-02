@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema base de la aplicación usando Material3 -->
+    <style name="Base.Theme.UserApp" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Personaliza los colores aquí si lo deseas -->
+    </style>
+
+    <style name="Theme.UserApp" parent="Base.Theme.UserApp" />
+</resources>
