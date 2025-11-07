@@ -24,11 +24,16 @@ import kotlinx.coroutines.launch
  * @param repository Repository para acceder a los datos
  */
 class LoginViewModel(
-    private val repository: UserRepository  // ← Recibe el repositorio
+    private val repository: UserRepository
 ) : ViewModel() {
+
+    // StateFlow para el estado del login
+    // MutableStateFlow = se puede modificar dentro del ViewModel
+    // StateFlow = solo lectura desde fuera (la Activity solo puede observar)
+    private val _loginState = MutableStateFlow<Result<LoginResponse>?>(null)
     
-    private val _loginState = MutableStateFlow<Result<LoginResponse>>(Result.Idle)
-    val loginState: StateFlow<Result<LoginResponse>> = _loginState
+    // Exponemos la versión de solo lectura a la Activity
+    val loginState: StateFlow<Result<LoginResponse>?> = _loginState
 
     /**
      * Función para INICIAR SESIÓN
@@ -59,10 +64,16 @@ class LoginViewModel(
             )
 
             // Llamar al repository (suspend function, se ejecuta en background)
-            val result = repository.login(email, password)  // ← Llama al repositorio
+            val response = repository.login(loginRequest)
 
             // Actualizar el estado según el resultado
-            _loginState.value = result
+            if (response != null) {
+                // Success - Login exitoso
+                _loginState.value = Result.Success(response)
+            } else {
+                // Error - Login falló
+                _loginState.value = Result.Error("Error al iniciar sesión. Verifica tus credenciales.")
+            }
         }
     }
 
@@ -109,7 +120,7 @@ class LoginViewModel(
      * o navegar a otra pantalla
      */
     fun limpiarEstado() {
-        _loginState.value = Result.Idle
+        _loginState.value = null
     }
 }
 

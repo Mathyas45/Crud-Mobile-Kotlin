@@ -19,7 +19,7 @@ import retrofit2.http.*
  * Las anotaciones (@POST, @GET, etc.) le dicen a Retrofit cómo hacer la petición
  */
 interface UserApiService {
-    // Solo DEFINE las peticiones, NO las implementa
+
     /**
      * LOGIN de usuario
      * 

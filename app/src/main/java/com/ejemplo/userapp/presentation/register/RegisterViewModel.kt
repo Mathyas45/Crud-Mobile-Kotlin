@@ -23,7 +23,7 @@ class RegisterViewModel(
 ) : ViewModel() {
 
     // StateFlow para el estado del registro
-    private val _registerState = MutableStateFlow<Result<LoginResponse>?>(null)
+    private val _registerState = MutableStateFlow<Result<LoginResponse>?>(null) //  esto ser pone con guien bajo  _registerState para indicar que es privado es de solo lectura desde fuera
     val registerState: StateFlow<Result<LoginResponse>?> = _registerState
 
     /**

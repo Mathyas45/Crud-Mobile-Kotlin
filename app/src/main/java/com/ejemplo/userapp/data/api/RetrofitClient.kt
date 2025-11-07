@@ -1,6 +1,5 @@
 package com.ejemplo.userapp.data.api
 
-import com.google.gson.GsonBuilder
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -20,12 +19,7 @@ object RetrofitClient {
 
     // URL base de la API
     // 10.0.2.2 es la IP especial del emulador Android para acceder a localhost de tu PC
-    private const val BASE_URL = "http://192.168.1.50:3000"
-
-    // Configurar Gson para ser más tolerante con JSON mal formado
-    private val gson = GsonBuilder()
-        .setLenient() // Permite JSON mal formado
-        .create()
+    private const val BASE_URL = "http://192.168.1.35:3000"
 
     /**
      * Configuración de OkHttpClient
@@ -77,7 +71,7 @@ object RetrofitClient {
             .client(okHttpClient)
             
             // Convertidor para transformar JSON a objetos Kotlin y viceversa
-            .addConverterFactory(GsonConverterFactory.create(gson)) // Usar Gson configurado
+            .addConverterFactory(GsonConverterFactory.create())
             
             // Construir Retrofit
             .build()
@@ -93,8 +87,12 @@ object RetrofitClient {
      * val response = RetrofitClient.apiService.login(loginRequest)
      */
     val apiService: UserApiService by lazy {
-        // Retrofit GENERA automáticamente el código que implementa UserApiService
+        // create() genera la implementación de la interface
         retrofit.create(UserApiService::class.java)
+    }
+    val teacherApiService : TeacherApiService by lazy {
+        // create() genera la implementación de la interface
+        retrofit.create(TeacherApiService::class.java)
     }
 }
 

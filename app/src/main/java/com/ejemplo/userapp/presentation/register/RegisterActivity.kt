@@ -47,7 +47,7 @@ class RegisterActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        setContent {
+        setContent {//esta parte es para definir la UI con Compose es decir reemplaza el setContentView sirve para definir la interfaz de usuario con Jetpack Compose en lugar de usar archivos XML tradicionales.
             UserAppTheme {
                 RegisterScreen(
                     viewModel = viewModel,
@@ -84,10 +84,10 @@ fun RegisterScreen(
 
     // Observar el estado del registro
     val registerState by viewModel.registerState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val context = LocalContext.current // Obtener contexto para Toast
 
     // Manejar estado de registro
-    LaunchedEffect(registerState) {
+    LaunchedEffect(registerState) { //esta parte es para manejar efectos secundarios en una función composable en Jetpack Compose. Se utiliza para ejecutar código cuando cambia el valor de registerState.
         when (val state = registerState) {
             is Result.Success -> {
                 tokenManager.guardarToken(state.data.token)
@@ -103,7 +103,7 @@ fun RegisterScreen(
         }
     }
 
-    Surface(
+    Surface(// Superficie de fondo esta parte define una superficie de fondo para la pantalla de registro en Jetpack Compose. La superficie ocupa todo el tamaño disponible y utiliza el color de fondo definido en el tema de Material Design 3.
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {

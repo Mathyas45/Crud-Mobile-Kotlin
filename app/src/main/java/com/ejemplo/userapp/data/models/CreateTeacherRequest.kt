@@ -1,7 +1,7 @@
 package com.ejemplo.userapp.data.models
 
 data class CreateTeacherRequest(
-    val name: String,
+    val firstName: String,
     val lastName: String,
     val email: String,
     val phone: String,

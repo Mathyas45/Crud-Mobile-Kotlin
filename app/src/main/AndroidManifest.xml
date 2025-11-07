@@ -79,6 +79,16 @@
             android:name=".presentation.edit.EditProfileActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".presentation.teachers.create.CreateTeacherActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".presentation.teachers.List.ListTeacherActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
 
     </application>
 

@@ -32,6 +32,8 @@ import com.ejemplo.userapp.data.models.User
 import com.ejemplo.userapp.data.repository.UserRepositoryImpl
 import com.ejemplo.userapp.presentation.edit.EditProfileActivity
 import com.ejemplo.userapp.presentation.login.LoginActivity
+import com.ejemplo.userapp.presentation.teachers.List.ListTeacherActivity
+import com.ejemplo.userapp.presentation.teachers.create.CreateTeacherActivity
 import com.ejemplo.userapp.presentation.theme.UserAppTheme
 
 /**
@@ -72,6 +74,11 @@ class ProfileActivity : ComponentActivity() {
                         }
                         startActivity(intent)
                     },
+                    onTeacher = {
+                        val intent = Intent(this, ListTeacherActivity::class.java).apply {
+                        }
+                        startActivity(intent)
+                    },
                     onLogout = {
                         tokenManager.eliminarToken()
                         Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show()
@@ -104,6 +111,7 @@ fun ProfileScreen(
     userId: Long,
     token: String,
     onEditProfile: () -> Unit,
+    onTeacher : () -> Unit,
     onLogout: () -> Unit
 ) {
     val profileState by viewModel.profileState.collectAsStateWithLifecycle()
@@ -132,7 +140,8 @@ fun ProfileScreen(
                 ProfileContent(
                     user = state.data,
                     onEditProfile = onEditProfile,
-                    onLogout = onLogout
+                    onLogout = onLogout,
+                    onTeacher = onTeacher
                 )
             }
             is Result.Error -> {
@@ -169,7 +178,8 @@ fun ProfileScreen(
 fun ProfileContent(
     user: User,
     onEditProfile: () -> Unit,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    onTeacher  : () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -268,8 +278,19 @@ fun ProfileContent(
             Text("Editar Perfil")
         }
 
+
         Spacer(modifier = Modifier.height(12.dp))
 
+        // Botón crear teacher
+        Button(
+            onClick = onTeacher,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+        ) {
+            Text("Teachers")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
         // Botón cerrar sesión
         OutlinedButton(
             onClick = onLogout,

@@ -68,7 +68,7 @@ class EditProfileActivity : ComponentActivity() {
                         Toast.makeText(this, "Perfil actualizado exitosamente", Toast.LENGTH_SHORT).show()
                         finish()
                     },
-                    onCancel = { finish() }
+                    onCancel = { finish() }//esto cierra la actividad sin guardar cambios, pero me dirige a la actividad anterior
                 )
             }
         }
@@ -274,7 +274,6 @@ fun EditProfileScreen(
             ) {
                 Text("Cancelar")
             }
-
             Spacer(modifier = Modifier.height(32.dp))
         }
     }
@@ -283,7 +282,7 @@ fun EditProfileScreen(
 /**
  * Obtener el path real de un URI
  */
-private fun getRealPathFromURI(contentResolver: android.content.ContentResolver, uri: Uri): String? {
+private fun getRealPathFromURI(contentResolver: android.content.ContentResolver, uri: Uri): String? {//esto es para obtener la ruta real de la imagen seleccionada
     var result: String? = null
     val cursor = contentResolver.query(uri, null, null, null, null)
     cursor?.use {

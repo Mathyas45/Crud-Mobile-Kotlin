@@ -23,7 +23,7 @@ import okhttp3.RequestBody
  * @param apiService Servicio de la API (inyectado por constructor)
  */
 class UserRepositoryImpl(
-    private val apiService: UserApiService  // ← Recibe la API
+    private val apiService: UserApiService
 ) : UserRepository {
 
     /**
