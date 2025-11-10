@@ -31,6 +31,9 @@ import com.ejemplo.userapp.data.repository.TeacherRepositoryImpl
 import com.ejemplo.userapp.presentation.teachers.create.CreateTeacherActivity
 import com.ejemplo.userapp.presentation.theme.UserAppTheme
 import com.ejemplo.userapp.ui.components.ConfirmationDialog
+import com.ejemplo.userapp.ui.components.BottomDestination
+import com.ejemplo.userapp.ui.components.BottomNavBar
+import com.ejemplo.userapp.presentation.subjects2.list.ListSubjectActivity
 
 
 class ListTeacherActivity : ComponentActivity() {
@@ -47,30 +50,54 @@ class ListTeacherActivity : ComponentActivity() {
         // Configura la UI con Jetpack Compose
         setContent {
             UserAppTheme {
-                // Llama a la pantalla principal de la lista de profesores
-                ListTeacherScreen(
-                    viewModel = viewModel,
-                    onEditarTeacher = { teacherId ->
-                        // Navega a la pantalla de edición de profesor
-                        val intent = Intent(this, CreateTeacherActivity::class.java).apply {
-                            putExtra("teacher_id", teacherId)
-                        }
-                        startActivity(intent)
-                    },
-                    OnCreateTeacher = {
-                        val intent = Intent(this, CreateTeacherActivity::class.java)
-                        startActivity(intent)
-                    },
-                    onCancel = { finish() } // Cierra la actividad actual
-                )
+                // Usamos Scaffold para agregar la barra de navegación inferior
+                Scaffold(
+                    bottomBar = {
+                        // Componente reutilizable de barra inferior
+                        BottomNavBar(
+                            currentDestination = BottomDestination.Teachers,
+                            onNavigateToProfile = {
+                                // Volver a Profile (cerramos esta actividad)
+                                finish()
+                            },
+                            onNavigateToTeachers = {
+                                // Ya estamos en Teachers, no hacemos nada
+                            },
+                            onNavigateToSubjects = {
+                                // Navegamos a la lista de materias
+                                startActivity(Intent(this@ListTeacherActivity, ListSubjectActivity::class.java))
+                            }
+                        )
+                    }
+                ) { paddingValues ->
+                    // El contenido se ajusta automáticamente con el padding
+                    Box(Modifier.padding(paddingValues)) {
+                        // Llama a la pantalla principal de la lista de profesores
+                        ListTeacherScreen(
+                            viewModel = viewModel,
+                            onEditarTeacher = { teacherId ->
+                                // Navega a la pantalla de edición de profesor
+                                val intent = Intent(this@ListTeacherActivity, CreateTeacherActivity::class.java).apply {
+                                    putExtra("teacher_id", teacherId)
+                                }
+                                startActivity(intent)
+                            },
+                            OnCreateTeacher = {
+                                val intent = Intent(this@ListTeacherActivity, CreateTeacherActivity::class.java)
+                                startActivity(intent)
+                            },
+                            onCancel = { finish() } // Cierra la actividad actual
+                        )
+                    }
+                }
             }
         }
     }
 
     override fun onResume() {
-        super.onResume()
+        super.onResume()// esto sirve para cuando la actividad se reanuda despues de estar en pausa o cuando se inicia
         // Cuando la actividad se reanuda, vuelve a cargar la lista de profesores
-        viewModel.listarTeachers()
+        viewModel.listarTeachers()//esto es para que cuando regrese de crear o editar un profesor, la lista se actualice automaticamente. al inciar la vista tambien se carga la lista
     }
 }
 
@@ -82,8 +109,8 @@ fun ListTeacherScreen(
     onCancel: () -> Unit,
     OnCreateTeacher: () -> Unit
 ) {
-    val listTeacherState by viewModel.listTeacherState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val listTeacherState by viewModel.listTeacherState.collectAsStateWithLifecycle()// esto es para obtener el estado actual de la lista de profesores desde el ViewModel y actualizar la UI en consecuencia
+    val context = LocalContext.current// obtener el contexto actual de la aplicación para mostrar Toasts
 
     // Estado para controlar la visibilidad del modal
     val showDialog = remember { mutableStateOf(false) }
@@ -92,16 +119,8 @@ fun ListTeacherScreen(
     // Estado para el campo de búsqueda
     var searchQuery by remember { mutableStateOf("") }
 
-    // Llama a listarTeachers() al iniciar la pantalla
-    LaunchedEffect(Unit) {
-        viewModel.listarTeachers()
-    }
-
-    LaunchedEffect(searchQuery) {
-        val parts = searchQuery.split(" ")
-        val nombre = parts.getOrNull(0)
-        val apellido = parts.getOrNull(1)
-        viewModel.buscarTeachers(nombre, apellido)
+    LaunchedEffect(searchQuery) {//esto es para que cada vez que el valor de searchQuery cambie, se ejecute el bloque de código dentro de LaunchedEffect
+        viewModel.buscarTeachers(searchQuery)
     }
 
     // Superficie principal de la pantalla
@@ -154,7 +173,6 @@ fun ListTeacherScreen(
             Button(
                 onClick = {
                     OnCreateTeacher()
-
                 },
                 modifier = Modifier
                     .padding(4.dp)

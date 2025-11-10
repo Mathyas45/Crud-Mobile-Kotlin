@@ -102,6 +102,7 @@ fun CreateTeacherScreen(
     var salary by remember { mutableStateOf("") }
     var loadingDialog by remember { mutableStateOf<android.app.AlertDialog?>(null) }
 
+
     val createTeacherState = viewModel.createTeacherState.collectAsStateWithLifecycle()
     val context = LocalContext.current // Obtener contexto para Toast
 

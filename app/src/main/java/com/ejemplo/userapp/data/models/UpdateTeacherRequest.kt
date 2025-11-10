@@ -9,5 +9,5 @@ data class UpdateTeacherRequest //un data class es una clase que se utiliza para
     val phone: String,
     val specialization: String,
     val yearsOfExperience: Int,
-    val salary: Double
+    val salary: Double,
 )

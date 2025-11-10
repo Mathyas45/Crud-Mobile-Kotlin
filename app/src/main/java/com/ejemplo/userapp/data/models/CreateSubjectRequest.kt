@@ -7,5 +7,5 @@ data class CreateSubjectRequest ( //la diferencia entre un data class y una clas
     val credits : Int,
     val hoursPerWeek : Int,
     val semester : Int,
-    val teacher_id : Long
+    val id_teacher : Long?
     )

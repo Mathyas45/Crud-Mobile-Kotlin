@@ -94,6 +94,10 @@ object RetrofitClient {
         // create() genera la implementación de la interface
         retrofit.create(TeacherApiService::class.java)
     }
+    val subjectApiService : SubjectApiService by lazy {
+        // create() genera la implementación de la interface
+        retrofit.create(SubjectApiService::class.java)
+    }
 }
 
 /**

@@ -17,11 +17,8 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
@@ -32,9 +29,12 @@ import com.ejemplo.userapp.data.models.User
 import com.ejemplo.userapp.data.repository.UserRepositoryImpl
 import com.ejemplo.userapp.presentation.edit.EditProfileActivity
 import com.ejemplo.userapp.presentation.login.LoginActivity
+import com.ejemplo.userapp.presentation.subjects2.list.ListSubjectActivity
 import com.ejemplo.userapp.presentation.teachers.List.ListTeacherActivity
-import com.ejemplo.userapp.presentation.teachers.create.CreateTeacherActivity
 import com.ejemplo.userapp.presentation.theme.UserAppTheme
+import com.ejemplo.userapp.ui.components.BottomDestination
+import com.ejemplo.userapp.ui.components.BottomNavBar
+import androidx.compose.ui.Modifier
 
 /**
  * ACTIVITY de PERFIL con JETPACK COMPOSE
@@ -54,7 +54,7 @@ class ProfileActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         userId = intent.getLongExtra("USER_ID", 0)
 
         if (!tokenManager.tieneToken()) {
@@ -64,27 +64,56 @@ class ProfileActivity : ComponentActivity() {
 
         setContent {
             UserAppTheme {
-                ProfileScreen(
-                    viewModel = viewModel,
-                    userId = userId,
-                    token = tokenManager.obtenerToken() ?: "",
-                    onEditProfile = {
-                        val intent = Intent(this, EditProfileActivity::class.java).apply {
-                            putExtra("USER_ID", userId)
-                        }
-                        startActivity(intent)
-                    },
-                    onTeacher = {
-                        val intent = Intent(this, ListTeacherActivity::class.java).apply {
-                        }
-                        startActivity(intent)
-                    },
-                    onLogout = {
-                        tokenManager.eliminarToken()
-                        Toast.makeText(this, "Sesión cerrada", Toast.LENGTH_SHORT).show()
-                        navegarALogin()
+                // Usamos Scaffold para agregar la barra de navegación inferior
+                Scaffold(
+                    bottomBar = {
+                        // Componente reutilizable de barra inferior
+                        BottomNavBar(
+                            currentDestination = BottomDestination.Profile,
+                            onNavigateToProfile = {
+                                // Ya estamos en Profile, no hacemos nada
+                            },
+                            onNavigateToTeachers = {
+                                // Navegamos a la lista de profesores
+                                startActivity(Intent(this, ListTeacherActivity::class.java))
+                            },
+                            onNavigateToSubjects = {
+                                // Navegamos a la lista de materias
+                                startActivity(Intent(this, ListSubjectActivity::class.java))
+                            }
+                        )
                     }
-                )
+                ) { paddingValues ->
+                    // El contenido se ajusta automáticamente con el padding
+                    Box(Modifier.padding(paddingValues)) {
+                        ProfileScreen(
+                            viewModel = viewModel,
+                            userId = userId,
+                            token = tokenManager.obtenerToken() ?: "",
+                            onEditProfile = {
+                                val intent = Intent(this@ProfileActivity, EditProfileActivity::class.java).apply {
+                                    putExtra("USER_ID", userId)
+                                }
+                                startActivity(intent)
+                            },
+                            onTeacher = {
+                                val intent = Intent(this@ProfileActivity, ListTeacherActivity::class.java).apply {
+                                }
+                                startActivity(intent)
+                            },
+                            onSubject = {
+                                val intent = Intent(this@ProfileActivity, ListSubjectActivity::class.java).apply {
+                                }
+                                startActivity(intent)
+                            },
+                            onLogout = {
+                                tokenManager.eliminarToken()
+                                Toast.makeText(this@ProfileActivity, "Sesión cerrada", Toast.LENGTH_SHORT).show()
+                                navegarALogin()
+                            }
+                        )
+                    }
+                }
             }
         }
     }
@@ -112,7 +141,9 @@ fun ProfileScreen(
     token: String,
     onEditProfile: () -> Unit,
     onTeacher : () -> Unit,
+    onSubject : () -> Unit,
     onLogout: () -> Unit
+
 ) {
     val profileState by viewModel.profileState.collectAsStateWithLifecycle()
 
@@ -141,7 +172,8 @@ fun ProfileScreen(
                     user = state.data,
                     onEditProfile = onEditProfile,
                     onLogout = onLogout,
-                    onTeacher = onTeacher
+                    onTeacher = onTeacher,
+                    onSubject = onSubject
                 )
             }
             is Result.Error -> {
@@ -179,7 +211,8 @@ fun ProfileContent(
     user: User,
     onEditProfile: () -> Unit,
     onLogout: () -> Unit,
-    onTeacher  : () -> Unit
+    onTeacher  : () -> Unit,
+    onSubject : () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -291,6 +324,15 @@ fun ProfileContent(
             Text("Teachers")
         }
         Spacer(modifier = Modifier.height(12.dp))
+        Button(
+            onClick =  onSubject,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+
+        ) { Text("Subjects") }
+        Spacer(modifier = Modifier.height(12.dp))
+
         // Botón cerrar sesión
         OutlinedButton(
             onClick = onLogout,

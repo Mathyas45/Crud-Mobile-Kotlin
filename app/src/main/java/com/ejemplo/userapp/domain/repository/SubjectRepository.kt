@@ -8,7 +8,7 @@ interface SubjectRepository {//lo que hace diferente a una interfaz es que no ti
 
     suspend fun create(createSubjectRequest: CreateSubjectRequest ): SubjectResponse?
 
-    suspend fun findAll(name: String?, code: String?): List<SubjectResponse>
+    suspend fun findAll(query: String?): List<SubjectResponse>
 
     suspend fun findById(id: Long): SubjectResponse
 

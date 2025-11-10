@@ -88,7 +88,14 @@
             android:name=".presentation.teachers.List.ListTeacherActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
+        <activity
+            android:name=".presentation.subjects2.list.ListSubjectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".presentation.subjects2.create.CreateSubjectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
     </application>
 

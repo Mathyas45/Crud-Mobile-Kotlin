@@ -123,10 +123,6 @@ class CreateTeacherViewModel (private val teacherRepository: TeacherRepository) 
 
     }
 
-    fun limpiarEstado() {
-        _createTeacherState.value = null
-    }
-
     suspend fun findTeacherById(teacherId: Long): TeacherResponse? {
         return try {
             teacherRepository.findById(teacherId)

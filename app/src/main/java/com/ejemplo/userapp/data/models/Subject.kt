@@ -9,5 +9,5 @@ data class Subject (
     val credits : Int,
     val hoursPerWeek : Int,
     val semester : Int,
-    val teacher_id : Long
+    val teacher : TeacherResponse? = null
 )

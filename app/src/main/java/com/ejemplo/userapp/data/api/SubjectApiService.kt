@@ -14,15 +14,14 @@ import retrofit2.http.Query
 
 interface SubjectApiService {
 
-    @POST("subjects/create")
+    @POST("subjects/register")
     suspend fun create(
         @Body createSubjectRequest: CreateSubjectRequest
     ): Response<SubjectResponse>
 
     @GET("subjects")
     suspend fun findAll(
-        @Query("name") name: String? = null,
-        @Query("code") code: String? = null
+        @Query("query") query: String? = null
     ): Response<List<SubjectResponse>>
 
     @GET("subjects/{id}")

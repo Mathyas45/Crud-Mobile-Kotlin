@@ -22,8 +22,8 @@ class TeacherRepositoryImpl(private val teacherApiService: TeacherApiService) : 
         }
     }
 
-    override suspend fun findAll(nombre: String?, apellido: String?): List<TeacherResponse> {
-        val response = teacherApiService.findAll(nombre, apellido)
+    override suspend fun findAll(query: String?): List<TeacherResponse> {
+        val response = teacherApiService.findAll(query)
         if (response.isSuccessful) {
             return response.body() ?: emptyList()
         } else {

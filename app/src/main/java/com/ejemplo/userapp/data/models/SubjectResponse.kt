@@ -8,5 +8,5 @@ class SubjectResponse {
     val credits : Int = 0
     val hoursPerWeek : Int = 0
     val semester : Int = 0
-    val teacher_id : Long = 0
+    val teacher : TeacherResponse? = null
 }

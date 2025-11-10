@@ -21,8 +21,7 @@ interface TeacherApiService {
 
     @GET("teachers")
     suspend fun findAll(
-        @Query("nombre") nombre: String? = null,
-        @Query("apellido") apellido: String? = null
+        @Query("query") query: String? = null // Parámetro opcional para la búsqueda
     ): Response<List<TeacherResponse>>
 
     @GET("teachers/{id}")

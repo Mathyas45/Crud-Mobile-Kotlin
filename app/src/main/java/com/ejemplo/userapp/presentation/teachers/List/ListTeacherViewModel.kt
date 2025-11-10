@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class ListTeacherViewModel(private val teacherRepository: TeacherRepository) : ViewModel() {
+class ListTeacherViewModel(private val teacherRepository: TeacherRepository) : ViewModel() {//viewModel() significa que hereda de ViewModel es una clase que maneja datos para la UI
     private val _listTeacherState = MutableStateFlow<Result<List<TeacherResponse>>?>(null)
     val listTeacherState: StateFlow<Result<List<TeacherResponse>>?> = _listTeacherState
 
@@ -17,11 +17,11 @@ class ListTeacherViewModel(private val teacherRepository: TeacherRepository) : V
         viewModelScope.launch {
             _listTeacherState.value = Result.Loading
             try {
-                val result = teacherRepository.findAll()
-                if (result != null && result.isNotEmpty()) {
+                val result = teacherRepository.findAll(query = null) // Pasa null para obtener todos los registros
+                if (result.isNotEmpty()) {
                     _listTeacherState.value = Result.Success(result)
                 } else {
-                    _listTeacherState.value = Result.Error("No hay profesores")
+                    _listTeacherState.value = Result.Error("No hay profesores disponibles")
                 }
             } catch (e: Exception) {
                 _listTeacherState.value = Result.Error(e.message ?: "Error al listar profesores")
@@ -42,11 +42,11 @@ class ListTeacherViewModel(private val teacherRepository: TeacherRepository) : V
     }
 
 
-    fun buscarTeachers(nombre: String?, apellido: String?) {
+    fun buscarTeachers(query: String?) {
         viewModelScope.launch {
             _listTeacherState.value = Result.Loading
             try {
-                val result = teacherRepository.findAll(nombre, apellido)
+                val result = teacherRepository.findAll(query)
                 if (result.isNotEmpty()) {
                     _listTeacherState.value = Result.Success(result)
                 } else {

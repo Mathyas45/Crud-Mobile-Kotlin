@@ -21,8 +21,8 @@ class SubjectRepositoryImpl(private val subjectApiService: SubjectApiService): S
         }
     }
 
-    override suspend fun findAll(name: String?, code: String?): List<SubjectResponse> {
-        val response = subjectApiService.findAll(name, code)
+    override suspend fun findAll(query: String?): List<SubjectResponse> {
+        val response = subjectApiService.findAll(query)
         if (response.isSuccessful) {
             return response.body() ?: emptyList()
         } else {
